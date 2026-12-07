@@ -2,6 +2,7 @@ from fastapi import FastAPI
 from dotenv import load_dotenv
 from passlib.context import CryptContext
 import os
+from fastapi.security import OAuth2PasswordBearer
 
 load_dotenv()
 
@@ -12,6 +13,7 @@ ACCESS_TOKEN_EXPIRE_MINUTES = int(os.getenv("ACCESS_TOKEN_EXPIRE_MINUTES"))
 app = FastAPI()
 
 bcrypt_context = CryptContext(schemes="bcrypt", deprecated=["auto"])
+oauth2_schema = OAuth2PasswordBearer(tokenUrl="auth/login-form")
 
 from rotas.auth_rotas import auth_router
 
